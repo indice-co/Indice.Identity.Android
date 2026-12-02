@@ -110,6 +110,25 @@ internal class AuthorizationServiceImpl(
     private val configuration: IdentityConfig
 ): BaseService(), AuthorizationService {
 
+    private fun OAuth2Grant.withClient(client: Client): OAuth2Grant {
+        fun MutableMap<String, String>.setIfMissing(key: String, value: String?) = apply {
+            if (this[key] == null && value != null) {
+                this[key] = value
+            }
+        }
+
+        val type = this.grantType
+        val newParams = this.params
+            .toMutableMap()
+            .setIfMissing("client_id", client.id)
+            .setIfMissing("client_secret", client.secret)
+
+        return object : OAuth2Grant {
+            override val params: Map<String, String> = newParams
+            override val grantType: String = type
+        }
+    }
+
     private var securityData: AuthorizationService.SecurityData? = null
 
     override suspend fun generateGrand(type: DeviceAuthGrant.Info): AuthorizationService.SecurityData {
@@ -168,7 +187,9 @@ internal class AuthorizationServiceImpl(
     }
 
     override suspend fun login(grand: OAuth2Grant) {
-        val tokenResponse = load { authRepositoryRepository.authorize(grand) }
+        val final = grand.withClient(client)
+        val tokenResponse = load { authRepositoryRepository.authorize(final) }
+
         tokenStorage.parse(tokenResponse)
     }
 
@@ -210,7 +231,11 @@ internal class AuthorizationServiceImpl(
             client = client))
 
     override suspend fun tokenFor(details: AuthorizationService.AuthorizationDetails, grand: OAuth2Grant): TokenResponse {
-        return load { authRepositoryRepository.authorize(grand.with(details.data.toString(Charsets.UTF_8))) }
+        val final = grand
+            .with(details.data.toString(Charsets.UTF_8))
+            .withClient(client)
+
+        return load { authRepositoryRepository.authorize(final) }
     }
 
     override suspend fun refreshToken() {
@@ -273,6 +298,7 @@ internal class AuthorizationServiceImpl(
             .build()
     }
 
+    @Throws(AuthorizationService.BiometricSecurityContextMissing::class)
     override fun signWithBiometricSecurityContext(data: ByteArray): ByteArray {
         return securityData?.privateKey?.run {
             update(data)
