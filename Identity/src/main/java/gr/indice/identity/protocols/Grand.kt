@@ -15,6 +15,7 @@ fun OAuth2Grant.with(authorizationDetails: String): OAuth2Grant {
 class OAuthParamsWrapper(private val parent: OAuth2Grant, private val extras: Pair<String, String>): OAuth2Grant {
     override val params: Map<String, String>
         get() = parent.params + mapOf(extras)
+
     override val grantType get() = parent.grantType
 
 }
