@@ -20,7 +20,7 @@ jobs:
 
       - name: Publish
         run: >
-          ./gradlew :library:publishAndReleaseToMavenCentral
+          ./gradlew :Identity:publishAndReleaseToMavenCentral
           --no-configuration-cache
           -PlibVersion=${{ github.event.release.tag_name }}
         env:
