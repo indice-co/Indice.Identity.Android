@@ -1,10 +1,11 @@
 [versions]
-agp = "8.13.0"
-kotlin = "2.3.0"
-gson = "2.13.2"
+agp = "8.13.2"
+kotlin = "2.5.0"
+gson = "2.15.0"
+vanniktechPublish = "0.37.0"
 
-kotlinxCoroutinesCore = "1.10.2"
-loggingInterceptor = "5.3.2"
+kotlinxCoroutinesCore = "1.11.0"
+loggingInterceptor = "5.5.1"
 moshiKotlin = "1.15.2"
 retrofit = "3.0.0"
 
@@ -19,4 +20,5 @@ gson = { module = "com.google.code.gson:gson", version.ref = "gson" }
 [plugins]
 androidLibrary = { id = "com.android.library", version.ref = "agp" }
 jetbrainsKotlinAndroid = { id = "org.jetbrains.kotlin.android", version.ref = "kotlin" }
+vanniktech-publish = { id = "com.vanniktech.maven.publish", version.ref = "vanniktechPublish" }
 
