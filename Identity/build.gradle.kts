@@ -51,12 +51,23 @@ mavenPublishing {
         description.set("Indice identity for Android")
         url.set("https://github.com/indice-co/Indice.Identity.Android")
 
+        licenses {
+            license {
+                name.set("MIT License")
+                url.set("https://opensource.org/licenses/MIT")
+            }
+        }
         developers {
             developer {
-                id.set("indice")
+                id.set("indice-co")
                 name.set("Indice")
                 url.set("https://www.indice.gr")
             }
+        }
+        scm {
+            url.set("https://github.com/indice-co/Indice.Identity.Android")
+            connection.set("scm:git:git://github.com/indice-co/Indice.Identity.Android.git")
+            developerConnection.set("scm:git:ssh://git@github.com/indice-co/Indice.Identity.Android.git")
         }
     }
 }
